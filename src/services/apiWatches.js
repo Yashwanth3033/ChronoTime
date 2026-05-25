@@ -5,7 +5,7 @@ import supabase, {supabaseUrl} from "./supabase";
 // https://jijswboodxckfqwcoder.supabase.co/storage/v1/object/public/watches//brand%20watch.png 
 export const createWatch = async function (newWatch) {
     console.log(newWatch, "from supabase");
-    const watchImgName = `${Math.random()}-${newWatch.watchImage.name}`.replaceAll("/", "");
+    const watchImgName = `${Math.random().toString(36).substring(2)}-${newWatch.watchImage.name}`.replaceAll("/", "");
     const watchImagePath = `${supabaseUrl}/storage/v1/object/public/watches//${watchImgName}`;
 
     const {data, error} = await supabase.from("Watch").insert([{...newWatch, watchImage: watchImagePath}]);
